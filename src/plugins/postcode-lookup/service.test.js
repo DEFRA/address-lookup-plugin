@@ -13,15 +13,19 @@ jest.mock('~/src/plugins/postcode-lookup/utils.js', () => ({
     error instanceof Error ? error.message : String(error)
 }))
 
+const response = /** @type {IncomingMessage} */ (
+  /** @type {unknown} */ ({
+    statusCode: 200,
+    headers: {}
+  })
+)
+
 describe('Postcode lookup service', () => {
   describe('searchByPostcode', () => {
     it('should return formatted addresses', async () => {
       jest.mocked(getJson).mockResolvedValueOnce({
         body: postcodeResult,
-        response: /** @type {IncomingMessage} */ ({
-          statusCode: 200,
-          headers: {}
-        })
+        response
       })
 
       const results = await service.searchByPostcode('NW1 6XE', 'apikey')
@@ -72,10 +76,7 @@ describe('Postcode lookup service', () => {
     it('should return an empty response when no results are returned', async () => {
       jest.mocked(getJson).mockResolvedValueOnce({
         body: { results: undefined },
-        response: /** @type {IncomingMessage} */ ({
-          statusCode: 200,
-          headers: {}
-        })
+        response
       })
 
       const results = await service.searchByPostcode('NW1 6XE', 'apikey')
@@ -89,10 +90,7 @@ describe('Postcode lookup service', () => {
     it('should return formatted addresses', async () => {
       jest.mocked(getJson).mockResolvedValueOnce({
         body: uprnResult,
-        response: /** @type {IncomingMessage} */ ({
-          statusCode: 200,
-          headers: {}
-        })
+        response
       })
 
       const results = await service.searchByUPRN('100023071949', 'apikey')
@@ -115,10 +113,7 @@ describe('Postcode lookup service', () => {
     it('should return formatted addresses', async () => {
       jest.mocked(getJson).mockResolvedValueOnce({
         body: queryResult,
-        response: /** @type {IncomingMessage} */ ({
-          statusCode: 200,
-          headers: {}
-        })
+        response
       })
 
       const results = await service.searchByQuery(
@@ -144,10 +139,7 @@ describe('Postcode lookup service', () => {
     it('should return formatted addresses', async () => {
       jest.mocked(getJson).mockResolvedValueOnce({
         body: postcodeResult,
-        response: /** @type {IncomingMessage} */ ({
-          statusCode: 200,
-          headers: {}
-        })
+        response
       })
 
       const results = await service.search('NW1 6XE', 'Emilia', 'apikey')

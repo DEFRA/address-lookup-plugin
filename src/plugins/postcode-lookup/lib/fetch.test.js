@@ -9,9 +9,13 @@ import {
 
 const url = new URL('/test', 'https://test.com')
 const options = { headers: { Authorization: 'Bearer token' } }
-const response = /** @type {IncomingMessage} */ ({
-  statusCode: StatusCodes.OK
-})
+/**
+ * @param {number} statusCode
+ */
+const createResponse = (statusCode) =>
+  /** @type {IncomingMessage} */ (/** @type {unknown} */ ({ statusCode }))
+
+const response = createResponse(StatusCodes.OK)
 const body = { reference: '1234' }
 
 describe('HTTP service', () => {
@@ -35,9 +39,7 @@ describe('HTTP service', () => {
       const errorBody = { message: 'Not found' }
       jest
         .mocked(Wreck.request)
-        .mockResolvedValue(
-          /** @type {IncomingMessage} */ ({ statusCode: StatusCodes.NOT_FOUND })
-        )
+        .mockResolvedValue(createResponse(StatusCodes.NOT_FOUND))
       jest.mocked(Wreck.read).mockResolvedValue(errorBody)
 
       await expect(request('get', url, options)).rejects.toMatchObject({
@@ -50,9 +52,7 @@ describe('HTTP service', () => {
     it('throws an HTTP status error when the response body is empty', async () => {
       jest
         .mocked(Wreck.request)
-        .mockResolvedValue(
-          /** @type {IncomingMessage} */ ({ statusCode: StatusCodes.NOT_FOUND })
-        )
+        .mockResolvedValue(createResponse(StatusCodes.NOT_FOUND))
       jest.mocked(Wreck.read).mockResolvedValue(undefined)
 
       await expect(request('get', url, options)).rejects.toMatchObject({
@@ -98,9 +98,7 @@ describe('HTTP service', () => {
     const errorBody = { message: 'Request failed', cause }
     jest
       .mocked(Wreck.request)
-      .mockResolvedValue(
-        /** @type {IncomingMessage} */ ({ statusCode: StatusCodes.BAD_REQUEST })
-      )
+      .mockResolvedValue(createResponse(StatusCodes.BAD_REQUEST))
     jest.mocked(Wreck.read).mockResolvedValue(errorBody)
 
     await expect(request('get', url, options)).rejects.toMatchObject({
