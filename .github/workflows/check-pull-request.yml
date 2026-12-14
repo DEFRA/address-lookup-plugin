@@ -222,7 +222,6 @@ jobs:
           key: test-unit-${{ runner.os }}-node24-${{ github.sha }}
           path: coverage
 
-      # Runs directly before the scan, so that the token is still valid when the scan uses it
       - name: Authenticate with SonarQube Cloud
         uses: SonarSource/sonarqube-auth-action@v1
 
