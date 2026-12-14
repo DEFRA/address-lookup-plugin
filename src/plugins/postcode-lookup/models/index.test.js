@@ -16,7 +16,7 @@ import { search } from '~/src/plugins/postcode-lookup/service.js'
 jest.mock('~/src/plugins/postcode-lookup/service.js')
 
 describe('model-index', () => {
-  it('should handle no errors', () => {
+  it('should handle no errors (dummy)', () => {
     expect(buildErrors()).toEqual({})
   })
 
